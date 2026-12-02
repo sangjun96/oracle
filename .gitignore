@@ -1,0 +1,19 @@
+# SSH / Auth keys
+*.key
+*.key.pub
+*.pem
+id_*
+*.pub
+
+# Local overrides & env
+config.mk
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+dist/
+target/
+
+# macOS
+.DS_Store

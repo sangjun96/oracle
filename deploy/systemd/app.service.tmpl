@@ -1,0 +1,15 @@
+[Unit]
+Description=__APP__ service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/__APP__
+EnvironmentFile=-%h/apps/__APP__/.env
+ExecStart=/usr/local/bin/__APP__
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
