@@ -67,6 +67,10 @@ if ! docker image inspect "$BUILDER_IMAGE" >/dev/null 2>&1; then
   echo "Builder image '$BUILDER_IMAGE' not found. Building it once..."
   UBUNTU_VERSION="$UBUNTU_VERSION" PLATFORM="$PLATFORM" BUILDER_IMAGE="$BUILDER_IMAGE" \
     "$SCRIPT_DIR/build-builder.sh"
+elif ! docker run --rm --platform "$PLATFORM" --entrypoint /root/.cargo/bin/cargo "$BUILDER_IMAGE" --version >/dev/null 2>&1; then
+  echo "Builder image '$BUILDER_IMAGE' has no working cargo. Rebuilding..."
+  UBUNTU_VERSION="$UBUNTU_VERSION" PLATFORM="$PLATFORM" BUILDER_IMAGE="$BUILDER_IMAGE" \
+    "$SCRIPT_DIR/build-builder.sh"
 fi
 
 mkdir -p "$OUT_DIR"

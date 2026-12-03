@@ -23,7 +23,18 @@ fi
 
 echo "Building Docker builder image: ${BUILDER_IMAGE} (ubuntu:${UBUNTU_VERSION}, ${PLATFORM})..."
 
+# Set BUILDER_CA_CERT to a trusted PEM CA file if HTTPS is intercepted.
+BUILD_SECRET=()
+if [ -n "${BUILDER_CA_CERT:-}" ]; then
+  if [ ! -f "$BUILDER_CA_CERT" ]; then
+    echo "Error: BUILDER_CA_CERT is not a file: $BUILDER_CA_CERT" >&2
+    exit 1
+  fi
+  BUILD_SECRET+=(--secret "id=builder_ca,src=$BUILDER_CA_CERT")
+fi
+
 docker build \
+  "${BUILD_SECRET[@]}" \
   --platform "$PLATFORM" \
   --build-arg "UBUNTU_VERSION=${UBUNTU_VERSION}" \
   -t "$BUILDER_IMAGE" \
